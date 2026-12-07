@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 header{padding:28px 0 12px}
 header h1{font-size:clamp(26px,5vw,34px)}
 header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+header a{color:var(--blue);font-weight:500}
 .tabs{display:flex;gap:6px;margin:18px 0 0;border-bottom:1px solid var(--line)}
 .tabs button{background:none;border:0;padding:10px 14px;min-height:44px;font-weight:500;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
@@ -36,7 +37,8 @@ header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 </style>
 <header class="wrap">
   <h1>教檢情境通</h1>
-  <p>讀一段教學現場，判斷它對應哪個理論概念。共 5 個理論、15 題。</p>
+  <p id="sub">讀一段教學現場，判斷它對應哪個理論概念。</p>
+  <p><a href="v1.html">想依學者練習？前往 v1（5 位學者、15 題）</a></p>
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-quiz" aria-selected="true" data-v="quiz">情境測驗</button>
     <button role="tab" id="t-cards" aria-selected="false" data-v="cards">概念卡</button>
@@ -72,7 +74,7 @@ main{padding-bottom:48px}
 .btn.ghost{background:none;color:var(--blue);border:1.5px solid var(--blue)}
 .note{font-size:13px;color:var(--mute);margin-top:14px}
 .score{font-family:"Noto Serif TC",serif;font-size:clamp(44px,10vw,64px);color:var(--blue);line-height:1}
-.st{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.st{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .st .tr{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.st .tr i{display:block;height:100%}
 .st span:last-child{text-align:right;white-space:nowrap}
 </style>
@@ -80,12 +82,14 @@ main{padding-bottom:48px}
   <section id="v-quiz">
     <div class="filters" id="filters"></div>
     <div id="quiz"></div>
-    <p class="note">內容為初版範例，題目與解說請以課本、考古題逐條核對後再使用。</p>
+    <p class="note">內容經 AI 產生初版、再由我們逐題核對；使用時仍請以課本與考古題為準。</p>
   </section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
-.fc{cursor:pointer;min-height:300px;display:flex;flex-direction:column}
+.cat{margin:28px 0 0;font-size:20px}
+.cat small{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);font-weight:400;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:12px}
+.fc{cursor:pointer;min-height:280px;display:flex;flex-direction:column}
 .fc h3{font-size:22px;margin-bottom:4px}
 .fc .who{color:var(--mute);font-size:14px}
 .fc .hint{margin-top:auto;color:var(--mute);font-size:13px;padding-top:12px}
@@ -98,7 +102,7 @@ main{padding-bottom:48px}
 </style>
   <section id="v-cards" hidden>
     <p class="note" style="margin-top:16px">點卡片翻面。翻完標記熟悉度，標「不會」的理論會在測驗裡優先出現。</p>
-    <div class="grid" id="cards"></div>
+    <div id="cards"></div>
   </section>
 
 <style>
@@ -119,11 +123,12 @@ footer ol{padding-left:1.3em;margin:6px 0}footer li{margin:4px 0}
 </style>
 <footer class="wrap">
   <h2>關於這個作品</h2>
-  <p>教檢多以教學情境出題，考生常背得出理論名詞，卻無法在情境中辨認。本工具用情境題練習「看情境、認理論」。</p>
+  <p>教檢多以教學情境出題，考生常背得出理論名詞，卻無法在情境中辨認。本工具用情境題練習「看情境、認理論」，涵蓋發展與輔導、學習與動機、教學與課程設計三大理論體系。</p>
   <p><b>人機協作方式：</b></p>
   <ol>
     <li>由 Claude 產生網頁程式與初版題目、概念卡內容。</li>
     <li>由我們以教育專業對照課本與考古題，逐題核對並修正。</li>
+    <li>v2 改版：我們發現初版以學者姓名分類、只涵蓋 5 個理論，不符合教檢以理論概念出題的方式，因此改為三大體系分類、以理論名稱命名，並擴充至 15 個理論。</li>
     <li>邀請教檢考生試用，依回饋改版。</li>
   </ol>
   <p>2026 AIM 挑戰賽・Vibe Coding 組參賽作品</p>
@@ -131,62 +136,128 @@ footer ol{padding-left:1.3em;margin:6px 0}footer li{margin:4px 0}
 
 <script>
 {
+const C={
+ dev:{n:"發展與輔導",d:"認知、社會、道德發展與環境系統"},
+ learn:{n:"學習與動機",d:"行為學派、社會學習與動機理論"},
+ teach:{n:"教學與課程設計",d:"教學目標、教學事件與知識建構"}
+};
 const T={
- piaget:{n:"皮亞傑",full:"認知發展論",who:"Jean Piaget",c:"#2f6fd6",
+ piaget:{cat:"dev",n:"認知發展論",who:"皮亞傑 Piaget",c:"#2f6fd6",
   key:["基模：組織經驗的心智架構","同化：把新經驗納入既有基模","調適：修改基模以容納新經驗","平衡：在同化與調適間達到穩定","四階段：感覺動作期（0–2歲）、前運思期（2–7歲）、具體運思期（7–11歲）、形式運思期（11歲以上）"],
   use:["依學生所處階段設計教學，小學多用具體操作","製造適度認知衝突，促使學生調適"],
   mix:"自我中心語言：皮亞傑視為認知不成熟的表現；維高斯基則視為自我調節的工具（私語）。"},
- vygotsky:{n:"維高斯基",full:"社會文化論",who:"Lev Vygotsky",c:"#0f8f7d",
+ vygotsky:{cat:"dev",n:"社會文化論",who:"維高斯基 Vygotsky",c:"#0f8f7d",
   key:["近側發展區（ZPD）：獨立能力與在協助下能達到的能力之間的差距","鷹架作用：依能力提供協助，再逐步撤除（此詞由 Wood、Bruner、Ross 提出，常與 ZPD 並用）","私語：自言自語可引導思考，之後內化為內在語言","社會互動先於內化，學習可引導發展"],
   use:["合作學習、同儕教導","教學落在學生的近側發展區內，不過易也不過難"],
   mix:"鷹架作用 vs 行為塑造：鷹架是逐步撤除協助；行為塑造是透過增強逐步接近目標行為。"},
- bloom:{n:"布魯姆",full:"認知目標分類（修訂版）",who:"Bloom；修訂：Anderson & Krathwohl, 2001",c:"#b2558f",
+ erikson:{cat:"dev",n:"心理社會發展論",who:"艾瑞克森 Erikson",c:"#3b82a0",
+  key:["人生分八個階段，每階段有一個發展危機","學齡前：主動對罪惡感","學齡期（約 6–12 歲）：勤奮對自卑","青少年期：自我認同對角色混淆","其他階段：信任對不信任、自主對羞愧懷疑、親密對孤立、生產對停滯、統整對絕望"],
+  use:["國小階段提供成功經驗，培養勤奮感","國高中階段提供探索機會，協助建立自我認同"],
+  mix:"艾瑞克森重視「社會」與人際對發展的影響，皮亞傑重視「認知」結構的發展。"},
+ kohlberg:{cat:"dev",n:"道德發展論",who:"柯爾伯格 Kohlberg",c:"#5a6fc0",
+  key:["三期六段，以道德兩難故事研究推理方式","前習俗期：避罰服從取向、相對功利取向","習俗期：尋求認可取向（好孩子）、遵守法規取向","後習俗期：社會法制取向、普遍倫理取向"],
+  use:["用道德兩難討論，引導學生向上一階段推理","判斷階段看的是「理由」，不是行為本身"],
+  mix:"遵守法規取向：法律不可違背；社會法制取向：規則是社會契約，可經合理程序修改。"},
+ bronfen:{cat:"dev",n:"生態系統理論",who:"布朗芬布倫納 Bronfenbrenner",c:"#2f8f5b",
+  key:["微系統：個體直接接觸的環境，如家庭、學校、同儕","中間系統：各微系統之間的連結，如親師關係","外系統：個體未直接參與、但會間接影響個體的環境，如父母的工作","鉅系統：文化、價值觀、法律與政策","時間系統：隨時間發生的變化與事件"],
+  use:["輔導學生時看見家庭、學校、社區的整體影響","加強親師合作，強化中間系統"],
+  mix:"中間系統是「系統之間的關係」；外系統是「孩子不在其中」的環境。"},
+ skinner:{cat:"learn",n:"操作制約",who:"史金納 Skinner",c:"#7a5bd1",
+  key:["正增強：給予喜歡的刺激，行為增加","負增強：移除厭惡刺激，行為增加","懲罰：給予厭惡刺激或移除喜歡的刺激，行為減少","消弱：不再增強，行為逐漸減少","增強時制：固定／變動 × 比率／時距","行為塑造：逐步增強接近目標的行為"],
+  use:["代幣制、集點獎勵","對不當的引起注意行為採取不理會（消弱）"],
+  mix:"負增強不是懲罰：負增強讓行為「增加」，懲罰讓行為「減少」。"},
+ classical:{cat:"learn",n:"古典制約與聯結論",who:"巴夫洛夫 Pavlov・桑代克 Thorndike",c:"#8a5a9e",
+  key:["古典制約：中性刺激與非制約刺激配對後，單獨出現也能引發制約反應","類化、辨別、消弱與自然恢復","桑代克試誤說：學習是刺激與反應的聯結","準備律：準備好時學習感到滿足，未準備好被迫學習感到苦惱","練習律：聯結因練習而加強","效果律：反應後得到滿意結果，聯結會加強"],
+  use:["營造正向的課堂氣氛，避免學習與焦慮配對","在學生準備好時進入新單元"],
+  mix:"古典制約是「刺激引發反應」（反應多屬不自主）；操作制約是「行為後的結果」影響行為。"},
+ bandura:{cat:"learn",n:"社會學習論",who:"班度拉 Bandura",c:"#d9822b",
+  key:["觀察學習四歷程：注意、保留、再生、動機","替代增強／替代懲罰：看到他人行為的後果而調整自己的行為","自我效能：相信自己能完成某件事；成功經驗是最主要的來源","交互決定論：個人、行為、環境三者互相影響","後發展為社會認知論"],
+  use:["教師示範、同儕楷模","安排可達成的小目標，累積成功經驗"],
+  mix:"替代增強 vs 正增強：替代增強是看到「別人」被增強；正增強是「自己」得到喜歡的刺激。"},
+ maslow:{cat:"learn",n:"需求層次論",who:"馬斯洛 Maslow",c:"#c2603a",
+  key:["由低到高：生理、安全、愛與隸屬、尊重、自我實現（擴充版在尊重之後加入知的需求、美的需求）","匱乏需求：較低層次，缺乏時會促使人去滿足","成長需求：較高層次，如知、美、自我實現","低層次需求未滿足時，較難追求高層次需求"],
+  use:["先照顧學生的溫飽與安全，再談學習","營造接納的班級氣氛，滿足隸屬需求"],
+  mix:"馬斯洛談需求的「層次」；自我決定論談自主、勝任、關係三種需求，沒有高低順序。"},
+ weiner:{cat:"learn",n:"歸因論",who:"維納 Weiner",c:"#b0453f",
+  key:["三個向度：內在或外在、穩定或不穩定、可控制或不可控制","能力：內在、穩定、不可控制","努力：內在、不穩定、可控制","工作難度：外在、穩定、不可控制","運氣：外在、不穩定、不可控制"],
+  use:["引導學生把失敗歸因於努力或方法不足等可控制的因素","避免讓學生把失敗歸因於能力不足而產生習得無助"],
+  mix:"「努力」與「能力」都是內在因素，差別在穩定性與可控制性。"},
+ sdt:{cat:"learn",n:"自我決定論",who:"狄西與瑞安 Deci & Ryan",c:"#a3527a",
+  key:["三種基本心理需求：自主、勝任、關係","動機連續向度：無動機、外在調節、內攝調節、認同調節、整合調節、內在動機","內攝調節：為避免罪惡感、焦慮或維護自尊而行動","認同調節：認同行為的價值而行動"],
+  use:["提供選擇，滿足自主需求","給予適度挑戰與回饋，滿足勝任需求"],
+  mix:"外在調節是「為了獎懲」；內攝調節是「為了避免內心的愧疚或壓力」。"},
+ bloom:{cat:"teach",n:"認知目標分類（修訂版）",who:"布魯姆 Bloom；修訂：Anderson & Krathwohl",c:"#b2558f",
   key:["認知歷程向度由低到高：記憶、了解、應用、分析、評鑑、創造","知識向度：事實、概念、程序、後設認知","修訂版改用動詞描述，並把原版的「綜合」改為「創造」置於最高層"],
   use:["撰寫教學目標時用可觀察的動詞","評量題目對應不同層次，避免只考記憶"],
   mix:"原版六層：知識、理解、應用、分析、綜合、評鑑（評鑑最高）；修訂版創造最高。"},
- bandura:{n:"班度拉",full:"社會學習論（後發展為社會認知論）",who:"Albert Bandura",c:"#d9822b",
-  key:["觀察學習四歷程：注意、保留、再生、動機","替代增強／替代懲罰：看到他人行為的後果而調整自己的行為","自我效能：相信自己能完成某件事；成功經驗是最主要的來源","交互決定論：個人、行為、環境三者互相影響"],
-  use:["教師示範、同儕楷模","安排可達成的小目標，累積成功經驗"],
-  mix:"替代增強 vs 正增強：替代增強是看到「別人」被增強；正增強是「自己」得到喜歡的刺激。"},
- skinner:{n:"史金納",full:"操作制約",who:"B. F. Skinner",c:"#7a5bd1",
-  key:["正增強：給予喜歡的刺激，行為增加","負增強：移除厭惡刺激，行為增加","懲罰：給予厭惡刺激或移除喜歡的刺激，行為減少","消弱：不再增強，行為逐漸減少","增強時制：固定／變動 × 比率／時距","行為塑造：逐步增強接近目標的行為"],
-  use:["代幣制、集點獎勵","對不當的引起注意行為採取不理會（消弱）"],
-  mix:"負增強不是懲罰：負增強讓行為「增加」，懲罰讓行為「減少」。"}
+ gagne:{cat:"teach",n:"學習條件論與九大教學事件",who:"蓋聶 Gagné",c:"#c48a1f",
+  key:["五類學習結果：語文資訊、智慧技能、認知策略、動作技能、態度","九大教學事件：引起注意、告知學習目標、喚起舊經驗、呈現教材、提供學習輔導、引發表現、提供回饋、評量表現、加強保留與遷移"],
+  use:["依九大事件安排一節課的流程","依不同學習結果選擇不同的教學條件"],
+  mix:"「喚起舊經驗」是請學生回想已學過的內容；奧蘇貝爾的「前導組體」是教師先提供的概括性架構。"},
+ ausubel:{cat:"teach",n:"意義學習論",who:"奧蘇貝爾 Ausubel",c:"#4f7d2f",
+  key:["意義學習：新知識與學習者認知結構中的舊知識產生實質連結","機械學習：只是背誦，與舊知識沒有連結","前導組體：教學前提供的概括性架構，幫助新知識有處可依附","主張講解式教學（接受學習），也能促成意義學習","漸進分化、統整調和"],
+  use:["新單元先提供架構圖或概念說明","把新概念和學生已知的經驗連結"],
+  mix:"奧蘇貝爾主張講解式的接受學習；布魯納主張發現學習。"},
+ construct:{cat:"teach",n:"建構主義與合作學習",who:"皮亞傑、維高斯基等人的觀點延伸",c:"#2f7f8f",
+  key:["建構主義：知識由學習者主動建構，而非被動接收","認知建構重個人認知衝突，社會建構重互動協商","合作學習五要素：積極互賴、面對面互動、個人績效責任、人際技巧、團體歷程","拼圖法：分專家小組研讀，再回原組教導組員","學生小組成就區分法（STAD）：異質分組，以個人進步分數計算小組成績"],
+  use:["先讓學生預測、操作，再討論修正想法","合作學習要確保每個人都要負責"],
+  mix:"拼圖法的特色是「專家小組」；STAD 的特色是「進步分數」。"}
 };
 const Q=[
  {t:"piaget",s:"老師把兩杯等量的水，其中一杯倒進細長的杯子。5 歲的小明堅持細長杯裡的水比較多。",a:"這個現象最能用哪個概念解釋？",o:["尚未具備保留概念","近側發展區","替代增強","物體恆存"],k:0,e:"前運思期兒童只注意單一向度（水的高度），尚未具備保留概念，通常要到具體運思期才發展出來。物體恆存是感覺動作期的發展任務。"},
  {t:"piaget",s:"小華一直以為「會飛的就是鳥」。看到蝙蝠後，老師說明蝙蝠是哺乳類，小華於是修改了自己對「鳥」的想法。",a:"小華修改想法的歷程稱為？",o:["同化","調適","消弱","鷹架作用"],k:1,e:"修改既有基模以容納新經驗是調適。如果小華直接把蝙蝠當成鳥，套進原本的基模，那才是同化。"},
- {t:"piaget",s:"國二學生在數學課討論「如果 x 代表任意整數……」，並有系統地列出所有可能情況來驗證假設。",a:"這展現的是哪一種能力？",o:["具體運思期的分類能力","形式運思期的假設演繹推理","布魯姆的記憶層次","自我效能"],k:1,e:"能脫離具體事物、提出假設並有系統地驗證，是形式運思期（約 11 歲以上）的特徵。"},
+ {t:"piaget",s:"國二學生在數學課討論「如果 x 代表任意整數……」，並有系統地列出所有可能情況來驗證假設。",a:"這展現的是哪一種能力？",o:["具體運思期的分類能力","形式運思期的假設演繹推理","認知目標分類的記憶層次","自我效能"],k:1,e:"能脫離具體事物、提出假設並有系統地驗證，是形式運思期（約 11 歲以上）的特徵。"},
  {t:"vygotsky",s:"小美自己解不出兩位數加法的進位題，但老師提示「先算個位」之後，她就能完成。",a:"小美「自己能做到」和「有人協助能做到」之間的差距稱為？",o:["近側發展區","平衡作用","交互決定論","前運思期"],k:0,e:"獨立表現與在協助下能達到的表現之間的區域，就是近側發展區（ZPD）。教學應落在這個區域內。"},
  {t:"vygotsky",s:"老師先完整示範解題，接著改給提示卡，最後讓學生自己完成，協助越來越少。",a:"這樣的教學方式稱為？",o:["鷹架作用","行為塑造","調適","觀察學習"],k:0,e:"依學生能力提供協助，再逐步撤除，是鷹架作用。行為塑造是用增強一步步接近目標行為，重點不在撤除協助。"},
- {t:"vygotsky",s:"小一學生做勞作時一直自言自語：「先剪這邊，再黏起來，不對，要先畫線。」",a:"從維高斯基的觀點，這種自言自語是？",o:["私語，用來引導和調節自己的思考","自我中心語言，代表認知尚未成熟","替代學習的結果","記憶層次的學習"],k:0,e:"維高斯基認為私語是自我調節的工具，之後會內化為內在語言。把它視為認知不成熟的自我中心語言，是皮亞傑的觀點。"},
- {t:"bloom",s:"學習單題目：「請設計一份一週的均衡飲食菜單，並說明你的設計理由。」",a:"這題對應修訂版布魯姆分類的哪一層？",o:["應用","分析","評鑑","創造"],k:3,e:"把元素組合成新的、完整的產出（設計、規劃、製作），屬於最高層的「創造」。"},
+ {t:"vygotsky",s:"小一學生做勞作時一直自言自語：「先剪這邊，再黏起來，不對，要先畫線。」",a:"從社會文化論的觀點，這種自言自語是？",o:["私語，用來引導和調節自己的思考","自我中心語言，代表認知尚未成熟","替代學習的結果","記憶層次的學習"],k:0,e:"維高斯基認為私語是自我調節的工具，之後會內化為內在語言。把它視為認知不成熟的自我中心語言，是皮亞傑的觀點。"},
+ {t:"bloom",s:"學習單題目：「請設計一份一週的均衡飲食菜單，並說明你的設計理由。」",a:"這題對應修訂版認知目標分類的哪一層？",o:["應用","分析","評鑑","創造"],k:3,e:"把元素組合成新的、完整的產出（設計、規劃、製作），屬於最高層的「創造」。"},
  {t:"bloom",s:"學生閱讀兩篇報導同一事件的文章，判斷哪一篇的證據比較充分，並說明自己用了哪些判斷標準。",a:"這項任務主要對應哪一層？",o:["了解","分析","評鑑","創造"],k:2,e:"依據標準做出判斷（檢核、評論）屬於「評鑑」。重點在下判斷，而不只是拆解文章結構（分析）。"},
- {t:"bloom",s:"老師改用修訂版布魯姆分類撰寫教學目標，發現原版的「綜合」層次在修訂版中有了變化。",a:"「綜合」在修訂版中如何調整？",o:["改為「創造」，並移到最高層","併入「分析」","改為「評鑑」","被刪除"],k:0,e:"Anderson 與 Krathwohl（2001）的修訂版把「綜合」改為「創造」並置於最高層，「評鑑」則移到第五層。"},
+ {t:"bloom",s:"老師改用修訂版認知目標分類撰寫教學目標，發現原版的「綜合」層次在修訂版中有了變化。",a:"「綜合」在修訂版中如何調整？",o:["改為「創造」，並移到最高層","併入「分析」","改為「評鑑」","被刪除"],k:0,e:"Anderson 與 Krathwohl（2001）的修訂版把「綜合」改為「創造」並置於最高層，「評鑑」則移到第五層。"},
  {t:"bandura",s:"小明看到同學主動整理教室，被老師公開稱讚。隔天，小明也開始主動整理教室。",a:"小明行為增加的原因是？",o:["替代增強","正增強","鷹架作用","同化"],k:0,e:"小明自己沒有被稱讚，是看到別人被增強而增加行為，所以是替代增強。若是小明本人被稱讚後行為增加，才是正增強。"},
  {t:"bandura",s:"小華看完跳繩示範影片，能完整說出每個步驟，但實際跳的時候節奏一直跟不上。",a:"觀察學習的哪一個歷程出了問題？",o:["注意","保留","再生","動機"],k:2,e:"能說出步驟，代表已經注意並保留了示範內容；做不出來，是把記憶轉為動作的「再生」歷程出了問題。"},
  {t:"bandura",s:"小玲數學一直考不好，認為「我再怎麼努力都學不會」而放棄練習。老師讓她從簡單的題目開始，一題一題累積成功經驗。",a:"老師想提升小玲的什麼？",o:["自我效能","保留概念","近側發展區","消弱"],k:0,e:"自我效能是相信自己能完成任務。班度拉認為親身的成功經驗是提升自我效能最主要的來源。"},
  {t:"skinner",s:"老師宣布：「這週作業全部準時交的人，週五不用寫回家功課。」之後學生交作業變得更準時。",a:"這屬於哪一種策略？",o:["正增強","負增強","懲罰","消弱"],k:1,e:"移除學生不喜歡的刺激（回家功課），使準時交作業的行為增加，是負增強。負增強讓行為增加，所以不是懲罰。"},
  {t:"skinner",s:"學生上課一直插嘴想引起注意，老師決定刻意不回應。一開始插嘴更頻繁，後來逐漸減少。",a:"老師使用的是？",o:["消弱","負增強","懲罰","調適"],k:0,e:"不再給予原本的增強（老師的注意），使行為逐漸減少，是消弱。一開始行為變多的現象，稱為消弱爆發。"},
- {t:"skinner",s:"老師會在不固定的時間突然抽查作業，抽到且有完成的學生就加分。結果學生每天都會把作業寫好。",a:"這屬於哪一種增強時制？",o:["固定比率","變動比率","固定時距","變動時距"],k:3,e:"增強與否取決於不可預測的時間點，屬於變動時距，能讓行為穩定持續。比率時制則取決於反應的次數。"}
+ {t:"skinner",s:"老師會在不固定的時間突然抽查作業，抽到且有完成的學生就加分。結果學生每天都會把作業寫好。",a:"這屬於哪一種增強時制？",o:["固定比率","變動比率","固定時距","變動時距"],k:3,e:"增強與否取決於不可預測的時間點，屬於變動時距，能讓行為穩定持續。比率時制則取決於反應的次數。"},
+ {t:"erikson",s:"小四的小凱在比賽和考試中屢屢受挫，開始說「我什麼都做不好」。老師請他擔任擅長的電腦小老師，他漸漸恢復信心。",a:"小凱正面臨哪一個發展危機？",o:["信任對不信任","主動對罪惡感","勤奮對自卑","認同對角色混淆"],k:2,e:"學齡期（約 6–12 歲）的發展危機是勤奮對自卑。累積成功經驗能培養勤奮感，屢次失敗則容易產生自卑。"},
+ {t:"erikson",s:"高二的小庭對未來很迷惘，一下想當醫生、一下想當歌手，穿著風格也常換，一直在試探「我到底是誰」。",a:"小庭正面臨哪一個發展危機？",o:["勤奮對自卑","認同對角色混淆","親密對孤立","自主對羞愧懷疑"],k:1,e:"青少年期的發展危機是自我認同對角色混淆。透過探索不同角色，逐步建立對自己的認識與方向。"},
+ {t:"kohlberg",s:"老師問「為什麼不能偷拿同學的東西？」小明回答：「因為被抓到會被老師處罰。」",a:"小明的道德推理屬於哪一個取向？",o:["避罰服從取向","相對功利取向","尋求認可取向","遵守法規取向"],k:0,e:"以「避免被處罰」作為判斷對錯的理由，屬於前習俗期的避罰服從取向。"},
+ {t:"kohlberg",s:"討論班規時，學生說：「班規是大家一起約定的。如果多數同學覺得不合理，可以經過討論和表決的程序修改。」",a:"這段推理屬於哪一個取向？",o:["遵守法規取向","社會法制取向","尋求認可取向","普遍倫理取向"],k:1,e:"把規則視為社會成員的共同約定，可以經由合理程序修改，屬於後習俗期的社會法制取向。遵守法規取向則認為規則必須遵守、不可違背。"},
+ {t:"bronfen",s:"小華最近常遲到、上課精神不好。老師了解後得知，媽媽的公司改成輪班制，早上沒有人叫他起床。",a:"媽媽的工作環境屬於生態系統中的哪一層？",o:["微系統","中間系統","外系統","鉅系統"],k:2,e:"小華沒有直接參與媽媽的職場，但職場的改變間接影響了他，這是外系統。"},
+ {t:"bronfen",s:"學校推動親師合作，每月舉辦親師座談，讓家長和老師交流孩子在家與在校的情況。",a:"這主要在強化生態系統中的哪一層？",o:["微系統","中間系統","外系統","鉅系統"],k:1,e:"家庭與學校都是孩子的微系統，兩者之間的連結與互動屬於中間系統。"},
+ {t:"classical",s:"小美曾在全班面前報告時被嘲笑。之後只要聽到老師說「下一位上台報告」，她就心跳加速、手心冒汗。",a:"這個反應最能用哪個概念解釋？",o:["古典制約","負增強","替代懲罰","同化"],k:0,e:"原本中性的刺激（上台報告的指令）與被嘲笑引發的恐懼配對後，單獨出現也能引發焦慮反應，這是古典制約。"},
+ {t:"classical",s:"老師發現，在學生已經對主題產生好奇、準備好要學的時候進入新單元，學生學得特別投入；學生還沒準備好就硬教，反而讓他們感到挫折。",a:"這符合桑代克的哪一條學習定律？",o:["準備律","練習律","效果律","消弱"],k:0,e:"準備律指出：學習者準備好時去學習會感到滿足，沒準備好卻被迫學習會感到苦惱。"},
+ {t:"maslow",s:"小傑常常沒吃早餐就到校，上課無精打采、無法專心。老師先協助他申請早餐補助，之後他上課專注多了。",a:"老師的做法最符合哪一個觀點？",o:["先滿足較低層次的生理需求，才能追求學習等較高層次的需求","外在獎勵會削弱內在動機","應引導學生把失敗歸因於努力","學習是刺激與反應的聯結"],k:0,e:"依需求層次論，生理需求是最基本的需求；未被滿足時，學生很難投入學習等較高層次的需求。"},
+ {t:"maslow",s:"新轉學生小婷在班上沒有朋友，下課總是一個人。老師安排小組活動幫助她融入，她漸漸願意在課堂上發言。",a:"老師主要在滿足小婷的哪一種需求？",o:["安全需求","愛與隸屬需求","尊重需求","自我實現需求"],k:1,e:"被團體接納、建立人際關係，屬於愛與隸屬需求。"},
+ {t:"weiner",s:"小安考差後說：「是我這次沒有認真準備。」",a:"依歸因論，這個歸因屬於哪一種組合？",o:["內在、穩定、不可控制","內在、不穩定、可控制","外在、穩定、不可控制","外在、不穩定、不可控制"],k:1,e:"「努力」是內在、不穩定、可控制的因素。這種歸因讓學生相信下次多努力就能改善。"},
+ {t:"weiner",s:"小宇每次考差都說「我就是笨，再讀也沒用」，漸漸放棄學習。",a:"老師最適合引導他把失敗歸因於什麼？",o:["能力不足","題目太難","運氣不好","努力或學習方法不足"],k:3,e:"把失敗歸因於能力這種內在、穩定、不可控制的因素，容易導致習得無助。引導學生歸因於努力或方法等可控制的因素，才能提升學習動機。"},
+ {t:"sdt",s:"老師讓學生從三個專題主題中自選一個，並自己安排進度。學生投入的程度明顯提高。",a:"老師的做法主要滿足了哪一種基本心理需求？",o:["自主","勝任","關係","安全"],k:0,e:"自我決定論的三種基本心理需求是自主、勝任與關係。讓學生自己選擇與決定，滿足的是自主需求。"},
+ {t:"sdt",s:"小明每天寫作業，原因是「不寫會覺得很愧疚，也怕被老師看不起」。",a:"依自我決定論，小明的動機屬於哪一種調節？",o:["外在調節","內攝調節","認同調節","內在動機"],k:1,e:"為了避免罪惡感、焦慮或維護自尊而行動，屬於內攝調節。壓力來自內心，但還沒有真正認同這件事的價值。"},
+ {t:"gagne",s:"上課一開始，老師就告訴學生：「今天下課前，你們要能算出長方形的面積。」",a:"這屬於蓋聶九大教學事件中的哪一項？",o:["引起注意","告知學習目標","喚起舊經驗","提供回饋"],k:1,e:"讓學生知道這節課結束時要能做到什麼，是「告知學習目標」，能幫助學生建立對學習結果的預期。"},
+ {t:"gagne",s:"教面積公式前，老師先請學生回想上週學過的乘法，再接著介紹新內容。",a:"這屬於蓋聶九大教學事件中的哪一項？",o:["引起注意","喚起舊經驗","呈現教材","加強保留與遷移"],k:1,e:"請學生回想與新學習相關的先備知識，是「喚起舊經驗」，也稱為刺激回憶先備知識。"},
+ {t:"ausubel",s:"教「鯨魚」之前，老師先說明「哺乳類的共同特徵」，幫學生建立整體架構，再進入鯨魚的細節。",a:"老師使用的是？",o:["前導組體","鷹架作用","發現學習","行為塑造"],k:0,e:"在教學前提供較概括、較抽象的架構，讓新知識有處可依附，是奧蘇貝爾的前導組體。"},
+ {t:"ausubel",s:"小芳能一字不差地背出光合作用的定義，卻說不出它和自己知道的植物生長有什麼關係。",a:"依奧蘇貝爾的觀點，這是哪一種學習？",o:["機械學習","意義學習","發現學習","觀察學習"],k:0,e:"新知識沒有與認知結構中的舊知識產生實質連結，只是背誦，屬於機械學習。"},
+ {t:"construct",s:"老師把課文分成四段，每組成員各負責一段。學生先到負責同一段的「專家小組」一起研讀，再回原組教給組員。",a:"這是哪一種合作學習方法？",o:["拼圖法","學生小組成就區分法（STAD）","團體探究法","直接教學法"],k:0,e:"分段負責、先在專家小組研讀再回原組教導，是拼圖法的特色。"},
+ {t:"construct",s:"老師不直接講解浮力，而是請學生先預測哪些物體會浮起來，實際操作觀察後，再討論修正自己原本的想法。",a:"這樣的教學最符合哪一種觀點？",o:["建構主義","行為主義","古典制約","機械學習"],k:0,e:"讓學生透過預測、操作與討論，主動修正並建構自己的知識，符合建構主義的觀點。"}
 ];
 const L="ABCD";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let marks=load("tc-marks",{}),wrong=load("tc-wrong",[]),filter="all",order=[],i=0,res=[],picked=null;
+let marks=load("tc-marks",{}),wrong=load("tc-wrong",[]).filter(x=>Q[x]),filter="all",order=[],i=0,res=[],picked=null;
 const $=id=>document.getElementById(id);
 const shuffle=a=>{for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+$("sub").textContent=`讀一段教學現場，判斷它對應哪個理論概念。三大體系、${Object.keys(T).length} 個理論、${Q.length} 題。`;
 
 function start(mode){
   let ids=Q.map((q,x)=>x);
   if(mode==="wrong")ids=wrong.slice();
-  else if(filter!=="all")ids=ids.filter(x=>Q[x].t===filter);
+  else if(filter!=="all")ids=ids.filter(x=>T[Q[x].t].cat===filter);
   const pri=x=>({no:0,mid:1}[marks[Q[x].t]]??2);
   order=shuffle(ids).sort((a,b)=>pri(a)-pri(b));i=0;res=[];picked=null;drawQuiz();
 }
 function drawFilters(){
-  const f=[["all","全部"],...Object.entries(T).map(([k,v])=>[k,v.n])];
+  const f=[["all","全部"],...Object.entries(C).map(([k,v])=>[k,v.n])];
   $("filters").innerHTML=f.map(([k,n])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${n}</button>`).join("");
 }
 function drawQuiz(){
@@ -195,7 +266,7 @@ function drawQuiz(){
   const q=Q[order[i]],t=T[q.t];
   let h=`<div class="meta"><span>第 ${i+1} / ${order.length} 題</span><span>答對 ${res.filter(r=>r.ok).length}</span></div>
   <div class="bar"><i style="width:${i/order.length*100}%"></i></div>
-  <div class="card"><span class="tag" style="background:${picked!==null?t.c:"var(--mute)"}">${picked!==null?esc(t.n+"・"+t.full):"情境題"}</span>
+  <div class="card"><span class="tag" style="background:${picked!==null?t.c:"var(--mute)"}">${picked!==null?esc(t.n+"・"+t.who):"情境題・"+C[t.cat].n}</span>
   <p class="scene">${esc(q.s)}</p><p class="ask">${esc(q.a)}</p><div class="opts">`;
   h+=q.o.map((o,x)=>{let c="";if(picked!==null){if(x===q.k)c="ok";else if(x===picked)c="no"}
     return `<button class="opt ${c}" data-o="${x}" ${picked!==null?"disabled":""}><b>${L[x]}</b><span>${esc(o)}</span></button>`}).join("");
@@ -216,21 +287,23 @@ function drawEnd(){
   const by={};res.forEach(r=>{const t=Q[r.id].t;by[t]=by[t]||[0,0];by[t][1]++;if(r.ok)by[t][0]++});
   $("quiz").innerHTML=`<div class="card"><p style="margin:0;color:var(--mute)">本輪成績</p>
   <div class="score">${c} / ${res.length}</div>
-  <div style="margin-top:16px">${Object.entries(by).map(([k,[a,b]])=>`<div class="st"><span>${T[k].n}</span><span class="tr"><i style="width:${a/b*100}%;background:${T[k].c}"></i></span><span>${a}/${b}</span></div>`).join("")}</div>
+  <div style="margin-top:16px">${Object.keys(T).filter(k=>by[k]).map(k=>{const[a,b]=by[k];return `<div class="st"><span>${T[k].n}</span><span class="tr"><i style="width:${a/b*100}%;background:${T[k].c}"></i></span><span>${a}/${b}</span></div>`}).join("")}</div>
   <div class="row"><button class="btn" data-go="again">再練一輪</button>${wrong.length?`<button class="btn ghost" data-go="wrong">只練錯題（${wrong.length}）</button>`:""}</div></div>`;
 }
 const flipped=new Set();
+function card(k,t){
+  const f=flipped.has(k);
+  const body=f?`<h3 style="font-size:18px">${esc(t.n)}</h3><div class="who">${esc(t.who)}</div><h4>核心概念</h4><ul>${t.key.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>教學應用</h4><ul>${t.use.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="mix"><b>易混淆：</b>${esc(t.mix)}</div>`
+    :`<span class="tag" style="background:${t.c}">${esc(C[t.cat].n)}</span><h3>${esc(t.n)}</h3><div class="who">${esc(t.who)}</div><p style="margin-top:14px">先試著說出：核心概念有哪些？教學上怎麼用？</p>`;
+  return `<div><div class="card fc" role="button" tabindex="0" aria-expanded="${f}" data-k="${k}">${body}<div class="hint">${f?"點一下翻回正面":"點一下翻面"}</div></div>
+  <div class="marks">${[["ok","會"],["mid","模糊"],["no","不會"]].map(([m,l])=>`<button data-m="${m}" data-k="${k}" aria-pressed="${marks[k]===m}">${l}</button>`).join("")}</div></div>`;
+}
 function drawCards(){
-  $("cards").innerHTML=Object.entries(T).map(([k,t])=>{
-    const f=flipped.has(k);
-    const body=f?`<h3 style="font-size:18px">${t.n}・${t.full}</h3><h4>核心概念</h4><ul>${t.key.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h4>教學應用</h4><ul>${t.use.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="mix"><b>易混淆：</b>${esc(t.mix)}</div>`
-      :`<span class="tag" style="background:${t.c}">${esc(t.who)}</span><h3>${t.n}</h3><div class="who">${t.full}</div><p style="margin-top:14px">先試著說出：核心概念有哪些？教學上怎麼用？</p>`;
-    return `<div><div class="card fc" role="button" tabindex="0" aria-expanded="${f}" data-k="${k}">${body}<div class="hint">${f?"點一下翻回正面":"點一下翻面"}</div></div>
-    <div class="marks">${[["ok","會"],["mid","模糊"],["no","不會"]].map(([m,l])=>`<button data-m="${m}" data-k="${k}" aria-pressed="${marks[k]===m}">${l}</button>`).join("")}</div></div>`}).join("");
+  $("cards").innerHTML=Object.entries(C).map(([ck,cv])=>`<h2 class="cat">${cv.n}<small>${cv.d}</small></h2><div class="grid">${Object.entries(T).filter(([k,t])=>t.cat===ck).map(([k,t])=>card(k,t)).join("")}</div>`).join("");
 }
 function drawWrong(){
   $("wn").hidden=!wrong.length;$("wn").textContent=wrong.length;
-  $("wl").innerHTML=wrong.length?wrong.map(id=>{const q=Q[id],t=T[q.t];return `<div class="card"><span class="tag" style="background:${t.c}">${t.n}</span><p>${esc(q.s)}</p><p><b>答案：</b>${esc(q.o[q.k])}</p><p style="color:var(--mute);font-size:15px">${esc(q.e)}</p></div>`}).join("")+`<div class="row"><button class="btn" data-go="wrong">練習這些錯題</button></div>`
+  $("wl").innerHTML=wrong.length?wrong.map(id=>{const q=Q[id],t=T[q.t];return `<div class="card"><span class="tag" style="background:${t.c}">${esc(t.n)}</span><p>${esc(q.s)}</p><p><b>答案：</b>${esc(q.o[q.k])}</p><p style="color:var(--mute);font-size:15px">${esc(q.e)}</p></div>`}).join("")+`<div class="row"><button class="btn" data-go="wrong">練習這些錯題</button></div>`
   :`<p class="empty">還沒有錯題。答錯的題目會自動收進來，答對後就會移除。</p>`;
 }
 function show(v){
@@ -238,7 +311,7 @@ function show(v){
   ["quiz","cards","wrong"].forEach(x=>$("v-"+x).hidden=x!==v);
 }
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button,[data-k].fc");if(!b)return;
+  const b=e.target.closest("button,.fc");if(!b)return;
   if(b.dataset.v)return show(b.dataset.v);
   if(b.dataset.f){filter=b.dataset.f;drawFilters();return start()}
   if(b.dataset.o!==undefined&&picked===null)return answer(+b.dataset.o);
@@ -248,8 +321,8 @@ document.addEventListener("click",e=>{
   if(b.classList.contains("fc")){const k=b.dataset.k;flipped.has(k)?flipped.delete(k):flipped.add(k);drawCards()}
 });
 document.addEventListener("keydown",e=>{
-  if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("fc")){e.preventDefault();e.target.click()}
-  if(!$("v-quiz").hidden&&picked===null&&order[i]!==undefined&&"1234".includes(e.key)&&e.key)answer(+e.key-1);
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("fc")){e.preventDefault();e.target.click();return}
+  if(!$("v-quiz").hidden&&picked===null&&order[i]!==undefined&&["1","2","3","4"].includes(e.key))answer(+e.key-1);
 });
 drawFilters();drawCards();drawWrong();start();
 }
